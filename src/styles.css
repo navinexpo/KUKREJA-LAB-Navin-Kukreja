@@ -204,3 +204,8 @@ footer{padding:36px 7%;display:flex;justify-content:space-between;align-items:ce
 .pstack{z-index:1;background:#0b0c0a;color:#fff!important;padding:4px 10px}
 
 .cur.big{background:#0b0c0a;color:#b7f34a;box-shadow:0 0 0 2px #b7f34a}
+
+.sign{padding:0 7% 18px;text-align:left;font:50 3px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.28;transition:opacity .9s}
+.sign:hover{opacity:.9}
+.sign a{border-bottom:0.9px solid currentColor;transition:color .3s}
+.sign a:hover{color:#aafd06}

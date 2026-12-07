@@ -65,7 +65,7 @@ export default function App() {
       );
 
       // 6) Skill bars
-      gsap.utils.toArray(".chips").forEach((c) =>
+          gsap.utils.toArray(".chips").forEach((c) =>
         gsap.from(c.children, { scale: 0, opacity: 0, stagger: 0.03, duration: 0.5, ease: "back.out(2)", scrollTrigger: { trigger: c, start: "top 92%" } })
       );
 
@@ -82,6 +82,17 @@ export default function App() {
       gsap.timeline({ scrollTrigger: { trigger: ".steps", start: "top 80%" } })
         .from(".step", { y: 80, opacity: 0, rotate: -4, stagger: 0.15, duration: 0.8, ease: "back.out(1.6)" });
     });
+
+        // ---- Skill chips: visible by default, animate in when seen ----
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      gsap.fromTo(en.target.children, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.02, duration: 0.5, ease: "back.out(2)", clearProps: "transform,opacity" });
+    }), { threshold: 0.1 });
+    document.querySelectorAll(".chips").forEach((c) => io.observe(c));
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    document.fonts?.ready.then(refresh);
 
     // ---- Cursor, tilt, magnetic ----
        // ---- Cursor, tilt, magnetic ----
@@ -112,7 +123,7 @@ export default function App() {
       if (lastMag && lastMag !== mag) reset(lastMag, { x: 0, y: 0 });
       if (mag) {
         const r = mag.getBoundingClientRect();
-        gsap.to(mag, { x: (e.clientX - r.left - r.width / 2) * 0.35, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.3 });
+        gsap.to(mag, { x: (e.clientX - r.left - r.width / 2) * 0.35, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.6 });
       }
       lastMag = mag;
 
@@ -135,6 +146,8 @@ export default function App() {
 
     return () => {
       ctx.revert();
+            io.disconnect();
+      window.removeEventListener("load", refresh);
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mousedown", down);
       window.removeEventListener("mouseup", up);
@@ -331,7 +344,8 @@ export default function App() {
         </section>
       </main>
 
-      <footer data-theme="dark"><a className="logo" href="#home">K//L<span>.</span></a><span>© 2026 KUKREJA//LAB · BUILT WITH INTENTION</span><a href="#home" data-cur="link">BACK TO TOP ↑</a></footer>
+      <footer data-theme="dark"><a className="logo" href="#home">K//L<span>.</span></a><span>© 2026 KUKREJA//LAB · BUILT WITH INTENTION</span><a href="#home" data-cur="link">BACK TO TOP ↑</a> </footer>
+            <div className="sign">by <a href="https://www.linkedin.com/in/rohit-bhatnagar-362a093a6/" target="_blank" rel="noreferrer">Rohit</a> · KUKREJA//LAB</div>
     </>
   );
 }
